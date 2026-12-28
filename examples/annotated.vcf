@@ -1,0 +1,8 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##source=AAVC_synthetic_example
+##contig=<ID=19,length=58617616>
+##INFO=<ID=CSQ,Number=.,Type=String,Description="Illustrative transcript annotations. Format: Allele|Consequence|IMPACT|SYMBOL|Gene|Feature_type|Feature|BIOTYPE|HGVSc|HGVSp|CANONICAL|STRAND">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+19	44908684	.	T	A	.	.	CSQ=A|missense_variant|MODERATE|APOE|ENSG00000130203|Transcript|ENST00000252486|protein_coding|ENST00000252486:c.388T>A|ENSP00000252486:p.Cys130Ser|YES|1
+19	44908822	.	C	A	.	.	CSQ=A|missense_variant|MODERATE|APOE|ENSG00000130203|Transcript|ENST00000252486|protein_coding|ENST00000252486:c.526C>A|ENSP00000252486:p.Arg176Ser|YES|1

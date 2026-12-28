@@ -1,0 +1,3 @@
+CHROM	POS	REF	ALT	gene	ensg_id	enst_id	nt_change	aa_change	effect	funcvep_model	funcvep_score	pangolin	pangolin_gain_score	pangolin_gain_pos	pangolin_loss_score	pangolin_loss_pos	phylop	grpmax	nhomalt	data_source
+19	44908684	T	A	APOE	ENSG00000130203	ENST00000252486	388T>A	Cys130Ser	missense_variant	FuncVEP_CTE	0.40	0.08	0.03	-4	-0.08	7	1.50	0.0001	0	synthetic_example
+19	44908822	C	A	APOE	ENSG00000130203	ENST00000252486	526C>A	Arg176Ser	missense_variant	FuncVEP_CTE	0.65						2.00	0.0002	0	synthetic_example

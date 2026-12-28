@@ -1,0 +1,3 @@
+# ClinVar · Legacy AAVC
+
+An external wrapper distributed 1,718,906 labeled ClinVar alleles across 72 workers without changing the legacy classification rules. Total time includes R preparation, offline VEP, scoring and assembling the final output.

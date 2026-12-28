@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "profile": "aavc-v2-pangolin",
+  "target_assembly": "GRCh38",
+  "assembly_provenance": "Target from original project README. Confirm independently for every component before production use.",
+  "core": {
+    "source": "Arda İnan (2025), AAVC databases v1, https://doi.org/10.5281/zenodo.17674475. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Converted from TSV to typed DuckDB tables, combining numbered parts.",
+    "archive_sha256": "f376e0884cbdf3a94caa7da7a3d437bf106c01ae018a3e42f77b664415c18e44",
+    "tables": {
+      "exons": {
+        "rows": 1668627,
+        "columns": {
+          "gene": "VARCHAR",
+          "synonyms": "VARCHAR",
+          "ensg_id": "VARCHAR",
+          "biotype": "VARCHAR",
+          "enst_id": "VARCHAR",
+          "refseq_id": "VARCHAR",
+          "is_canonical": "BIGINT",
+          "prot_length": "DOUBLE",
+          "alt_start": "BIGINT",
+          "alt_stop": "BIGINT",
+          "chr": "VARCHAR",
+          "strand": "BIGINT",
+          "tcpt_start": "BIGINT",
+          "tcpt_end": "BIGINT",
+          "tss": "BIGINT",
+          "exon_rank": "BIGINT",
+          "exon_count": "BIGINT",
+          "exon_start": "BIGINT",
+          "exon_end": "BIGINT",
+          "coding_start": "DOUBLE",
+          "coding_end": "DOUBLE",
+          "highest_freq": "DOUBLE"
+        }
+      },
+      "gene_metrics": {
+        "rows": 100967,
+        "columns": {
+          "gene": "VARCHAR",
+          "ensg_id": "VARCHAR",
+          "enst_id": "VARCHAR",
+          "pli": "DOUBLE",
+          "loeuf": "DOUBLE",
+          "mis_z": "DOUBLE",
+          "hi_score": "DOUBLE",
+          "mis_perc": "DOUBLE",
+          "lof_perc": "DOUBLE",
+          "mocopav": "VARCHAR",
+          "freq_cutoff": "DOUBLE",
+          "nhomalt": "DOUBLE"
+        }
+      },
+      "disease_assoc": {
+        "rows": 33633,
+        "columns": {
+          "gene": "VARCHAR",
+          "ensg_id": "VARCHAR",
+          "conf": "BIGINT",
+          "mop": "VARCHAR",
+          "moi": "VARCHAR",
+          "panel": "VARCHAR"
+        }
+      },
+      "clinvar": {
+        "rows": 1518548,
+        "columns": {
+          "chr": "VARCHAR",
+          "pos": "BIGINT",
+          "id": "BIGINT",
+          "ref": "VARCHAR",
+          "alt": "VARCHAR",
+          "gene": "VARCHAR",
+          "effect": "VARCHAR",
+          "enst_id": "VARCHAR",
+          "nt_change": "VARCHAR",
+          "nt_pos": "VARCHAR",
+          "aa_change": "VARCHAR",
+          "aa_pos": "VARCHAR",
+          "is_pLOF": "BIGINT",
+          "is_missense": "BIGINT",
+          "is_indel": "BIGINT",
+          "is_denovo": "BIGINT",
+          "is_intrans": "BIGINT",
+          "cls": "VARCHAR",
+          "star": "BIGINT"
+        }
+      },
+      "functional": {
+        "rows": 47657,
+        "columns": {
+          "chr": "VARCHAR",
+          "pos": "BIGINT",
+          "ref": "VARCHAR",
+          "alt": "VARCHAR",
+          "gene": "VARCHAR",
+          "cls": "BIGINT"
+        }
+      },
+      "domains": {
+        "rows": 290880,
+        "columns": {
+          "chr": "VARCHAR",
+          "start_pos": "BIGINT",
+          "end_pos": "BIGINT",
+          "strand": "BIGINT",
+          "feature_type": "VARCHAR",
+          "aa_pos": "VARCHAR",
+          "domain_id": "VARCHAR"
+        }
+      },
+      "regional_constraints": {
+        "rows": 4686,
+        "columns": {
+          "chr": "VARCHAR",
+          "start_pos": "BIGINT",
+          "end_pos": "BIGINT",
+          "gene": "VARCHAR",
+          "ensg_id": "VARCHAR",
+          "start_aa": "VARCHAR",
+          "stop_aa": "VARCHAR",
+          "oe": "DOUBLE",
+          "p_value": "DOUBLE"
+        }
+      },
+      "repeats": {
+        "rows": 5317291,
+        "columns": {
+          "chr": "VARCHAR",
+          "start_pos": "BIGINT",
+          "end_pos": "BIGINT",
+          "strand": "BIGINT",
+          "rep_name": "VARCHAR",
+          "rep_class": "VARCHAR",
+          "pat_vars": "BIGINT"
+        }
+      },
+      "homopolymers": {
+        "rows": 22640203,
+        "columns": {
+          "chr": "VARCHAR",
+          "start_pos": "BIGINT",
+          "end_pos": "BIGINT",
+          "homopolymer": "VARCHAR"
+        }
+      },
+      "vault": {
+        "rows": 2708103,
+        "columns": {
+          "chr": "VARCHAR",
+          "alt": "VARCHAR",
+          "pos": "BIGINT",
+          "ref": "VARCHAR",
+          "strand": "BIGINT",
+          "csq_pos": "VARCHAR",
+          "frame": "VARCHAR",
+          "csq_imp": "VARCHAR",
+          "alt_stop": "DOUBLE",
+          "splice_altering_utr": "DOUBLE",
+          "perc_lost": "DOUBLE",
+          "trunc_start": "DOUBLE",
+          "trunc_end": "DOUBLE",
+          "escapes_nmd": "BIGINT"
+        }
+      }
+    }
+  },
+  "parquet": {
+    "funcvep": {
+      "source_release": null,
+      "bytes": 4004330098,
+      "rows": 73092279,
+      "physical_types": {
+        "ID": "BYTE_ARRAY",
+        "ensg": "BYTE_ARRAY",
+        "FuncVEP_CTI": "DOUBLE",
+        "FuncVEP_CTE": "DOUBLE",
+        "FuncVEP_SP": "DOUBLE",
+        "ClinVEP_CTI": "DOUBLE",
+        "ClinVEP_CTE": "DOUBLE",
+        "ClinVEP_SP": "DOUBLE"
+      }
+    },
+    "phylop": {
+      "source_release": null,
+      "bytes": 417013472,
+      "rows": 83823189,
+      "physical_types": {
+        "CHROM": "BYTE_ARRAY",
+        "POS": "INT64",
+        "REF": "BYTE_ARRAY",
+        "ALT": "BYTE_ARRAY",
+        "phylop": "DOUBLE"
+      }
+    },
+    "gnomad": {
+      "source_release": null,
+      "bytes": 1037400477,
+      "rows": 69151923,
+      "physical_types": {
+        "CHROM": "BYTE_ARRAY",
+        "POS": "INT64",
+        "REF": "BYTE_ARRAY",
+        "ALT": "BYTE_ARRAY",
+        "maf": "DOUBLE",
+        "nhomalt": "INT64",
+        "grpmax": "DOUBLE"
+      }
+    },
+    "pangolin": {
+      "source_release": "https://doi.org/10.5281/zenodo.15649338",
+      "rows": null,
+      "bytes": null,
+      "physical_types": {
+        "CHROM": "BYTE_ARRAY",
+        "POS": "INT32",
+        "REF": "BYTE_ARRAY",
+        "ALT": "BYTE_ARRAY",
+        "ensg_id": "BYTE_ARRAY",
+        "pangolin_gain_score": "DOUBLE",
+        "pangolin_gain_pos": "INT32",
+        "pangolin_loss_score": "DOUBLE",
+        "pangolin_loss_pos": "INT32"
+      }
+    }
+  }
+}

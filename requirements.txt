@@ -1,0 +1,4 @@
+# Core classifier. For JupyterLab and figures, use requirements-notebooks.txt.
+duckdb==1.5.6
+numpy==2.2.6
+pandas==2.3.3

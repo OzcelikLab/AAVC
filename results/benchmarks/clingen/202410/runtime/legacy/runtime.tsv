@@ -1,0 +1,2 @@
+run	predictor	workers_requested	workers_with_tasks	batch_rows	r_threads	input_alleles	prepared	omitted	ok	error	no_hgvsc	preparation_s	scoring_command_s	total_s	scoring_internal_s	ids_to_vcf_s	vep_s	read_vep_s	read_revel_s	join_revel_s	read_gnomad_s	join_gnomad_s	read_phylop_s	join_phylop_s	read_spliceai_s	join_spliceai_s	write_annotations_s	public_r_parser_s	validate_and_write_s
+serial	REVEL	1	1	5421	1	5421	5421	0	5399	0	22	58.842226	2200.630074	2259.4723	2200.383669	0.013	8.549	0.028	12.163	2.47	15.172	3.761	10.889	2.503	1.923	0.547	0.014	0.609	0.03

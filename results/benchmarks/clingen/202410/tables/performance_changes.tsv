@@ -1,0 +1,5 @@
+Rule	Pipeline	TP	TN	Correct	Opposite	Uncertain	Concordance Δ pp	Called-only accuracy Δ pp
+Strict	AAVC v2 (CTE)	48	559	607	3	-610	11.35853293	-0.01589572405
+Strict	AAVC v2 (CTI)	104	566	670	-1	-669	12.53742515	0.07369734642
+Expanded	AAVC v2 (CTE)	7	41	48	-8	-40	0.8982035928	0.1672207103
+Expanded	AAVC v2 (CTI)	31	38	69	-14	-55	1.291167665	0.287255187

@@ -1,0 +1,4 @@
+Pipeline	Raw rows	Alleles	Adjusted IDs	Scored target	Coverage %	Different transcript	other_gene_only	no_hgvsc	missing_allele	Shared targets	Shared transcript mismatches vs legacy
+Legacy AAVC rerun	5421	5421	0	5382	99.28057554	81	32	7	0	5344	0
+AAVC v2 (CTE)	6383	5392	33	5382	99.28057554	0	10	0	29	5344	43
+AAVC v2 (CTI)	6383	5392	33	5382	99.28057554	0	10	0	29	5344	43

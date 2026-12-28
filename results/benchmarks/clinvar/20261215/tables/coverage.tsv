@@ -1,0 +1,4 @@
+Pipeline	Input alleles	Raw rows	Raw errors	Returned alleles	Adjusted IDs	Unmatched output IDs	Targets	ok	error	no_hgvsc	missing_allele	other_gene_only	Coverage %	Shared targets	Shared transcript mismatches vs legacy
+Legacy AAVC	1718906	1718229	2	1718229	0	0	1719256	1669782	2	8006	677	40789	97.1223599	1606385	0
+AAVC v2 (CTE)	1718906	1933455	1061	1665680	6939	0	1719256	1651007	95	0	53230	14924	96.03031777	1606385	33895
+AAVC v2 (CTI)	1718906	1933455	1061	1665680	6939	0	1719256	1651007	95	0	53230	14924	96.03031777	1606385	33895

@@ -1,0 +1,3 @@
+# ClinGen · Legacy AAVC
+
+We timed the original serial scorer on 5,421 ClinGen alleles with one worker and the AAVC cache disabled. Total time includes R preparation, offline VEP, classification and writing the results.

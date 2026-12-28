@@ -1,0 +1,3 @@
+Rule	N	Called	Correct	Opposite	Uncertain	Published %	Concordance %	Called-only accuracy %
+Strict	5421	4227	4210	17	1194	77.66094816	77.66094816	99.59782352
+Expanded	5421	5196	5117	79	225	94.39217856	94.39217856	98.47959969
