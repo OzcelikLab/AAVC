@@ -98,6 +98,7 @@ def policy(config) -> dict:
         result.update(
             pp3_min_inclusive=config.pangolin_pp3_min,
             pp3="PP3_M",
+            exclude_canonical_splice_pp3=True,
             bp4_max_inclusive=config.pangolin_bp4_max,
             bp4="BP4_M",
             bp7="BP7_P",

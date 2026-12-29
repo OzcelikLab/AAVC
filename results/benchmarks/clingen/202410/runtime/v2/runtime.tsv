@@ -1,4 +1,4 @@
 run	predictor	cache	input_alleles	annotations	errors	vep_forks	workers_requested	workers_scheduled	scoring_processes_observed	duckdb_threads	scoring_batches	preparation_s	vep_total_s	classification_s	write_s	wall_s	successful_rows_per_s
-cte_serial	CTE	disabled	5421	6383	0	1	1	1	1	1	1	181.18888	20.848535	3.495291	0.052797	185.883048	34.338796
-cte_parallel72	CTE	disabled	5421	6383	0	72	72	72	72	72	100	24.251999	5.719353	8.33497	0.071849	33.716527	189.313688
-cti_parallel72	CTI	disabled	5421	6383	0	72	72	72	72	72	100	24.164059	5.780223	8.410681	0.05812	33.689892	189.463355
+cte_serial	CTE	disabled	5421	6383	0	1	1	1	1	1	1	186.798499	21.189886	3.663409	0.06059	191.7552	33.287233
+cte_parallel72	CTE	disabled	5421	6383	0	72	72	72	72	72	100	25.085888	6.06277	8.727244	0.064873	35.038005	182.173612
+cti_parallel72	CTI	disabled	5421	6383	0	72	72	72	72	72	100	24.699709	5.911492	8.610254	0.069946	34.511472	184.952994

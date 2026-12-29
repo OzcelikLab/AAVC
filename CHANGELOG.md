@@ -1,6 +1,12 @@
 # AAVC v2
 
-## What’s new
+## 2.0.1 · Canonical splice sites
+
+AAVC no longer assigns PP3 from a high Pangolin score for single-nucleotide variants at donor +1/+2 or acceptor −1/−2 positions. Independent missense evidence can still support PP3.
+
+We reran the v2 benchmarks and updated the [saved classifications](https://doi.org/10.5281/zenodo.25747758), tables, figures and runtimes.
+
+## What’s new in v2
 
 - **Automatic input preparation.** Supply GRCh38 variant IDs (`CHROM-POS-REF-ALT`) or a raw VCF. AAVC runs Ensembl VEP offline and retrieves scores and population frequencies locally. It also accepts VEP-annotated VCFs and prepared TSVs.
 - **Overlapping genes.** AAVC selects a transcript and reports a separate classification for each eligible allele–gene pair.
@@ -24,13 +30,13 @@
 
 ## Benchmark results
 
-Moving from v1 to v2 (FuncVEP-CTE) increased strict concordance from **75.51% to 86.86%** on [ClinGen](notebooks/05_benchmark_clingen.ipynb) and from **38.34% to 86.23%** on [labeled ClinVar pairs](notebooks/06_benchmark_clinvar.ipynb). Most of the ClinVar gain came from additional benign or likely benign classifications.
+We compared the public v1 implementation (REVEL) with v2.0.1 (FuncVEP-CTE). Strict concordance rose from **75.51% to 86.32%** on [ClinGen](notebooks/05_benchmark_clingen.ipynb) and from **38.34% to 85.91%** on [labeled ClinVar pairs](notebooks/06_benchmark_clinvar.ipynb). Most of the ClinVar gain came from additional benign or likely benign calls that agreed with the reference.
 
-Strict concordance is the fraction of shared allele–gene pairs with a P/LP or B/LB prediction that agrees with the reference direction. Uncertain predictions stay in the denominator. We disabled PP5, BP6 and PM2 for benchmarking.
+Strict concordance counts pathogenic or likely pathogenic (P/LP) and benign or likely benign (B/LB) calls that agree with the reference direction. All shared allele–gene pairs stay in the denominator, including uncertain calls. The benchmarks disabled PP5, BP6 and PM2.
 
-Among variants assigned a pathogenic/likely pathogenic (P/LP) or benign/likely benign (B/LB) classification, AAVC v2 achieved **99.61% accuracy on ClinGen and 99.73% accuracy on ClinVar**. The improvement in strict concordance therefore reflects a substantial reduction in uncertain classifications while maintaining high accuracy.
+Among definitive v2 CTE calls on these shared pairs, **99.61% agreed with ClinGen and 99.73% agreed with ClinVar**. Of the 987,458 labeled ClinVar pairs that v1 classified as uncertain, v2 CTE made definitive calls for **80.35%**. Of these, **99.81%** agreed with ClinVar.
 
-Of the 987,458 labeled ClinVar allele–gene pairs previously classified as VUS by AAVC v1, **80.36% were resolved by AAVC v2**, with **99.82% of these newly resolved classifications agreeing with the ClinVar reference direction**.
+See the [benchmark results](README.md#benchmark-results) for both FuncVEP models and expanded concordance.
 
 ### Changes in ACMG criteria
 
@@ -44,19 +50,19 @@ Of the pairs scored by v1, CTE and CTI, [1,606,385 had P/LP or B/LB labels](resu
 | PM4 | 405 | 39 | 476 | 95 |
 | BP7 | 815,358 | 5,309 | 11,223 | 4,293 |
 | BP4 | 922,111 | 20,427 | 278,497 | 238,807 |
-| PP3 | 15,988 | 12,900 | 197,326 | 94,675 |
+| PP3 | 15,540 | 52,333 | 196,992 | 101,625 |
 
 The table excludes changes in strength. Both versions assigned PS1 but differed in strength on 16,815 labeled pairs and 1,141 VUS pairs. PS1 totals include both missense and splice evidence.
 
 ### End-to-end runtime
 
-We timed each configuration once, including input preparation, scoring and output.
+We timed each configuration once, including input preparation, classification and output.
 
-- **ClinGen (5,421 alleles).** With caching disabled, v2 CTE was **12.16× faster** than serial v1 using one worker and **67× faster** using 72 workers.
-- **ClinVar (1,718,906 alleles).** Both pipelines requested 72 workers, with an external wrapper to parallelize v1. Relative to v1, v2 CTE was **10.37× faster** without caching and **23.37× faster** with a populated cache. Cache reuse cut v2 runtime by **55.65%**, from 11 min 9 s to 4 min 57 s, excluding the initial cache build.
+- **[ClinGen](results/benchmarks/clingen/202410/tables/speedup.tsv) (5,421 alleles).** With caching disabled, v2 CTE took 35 seconds with 72 workers, compared with 37 minutes 39 seconds for serial v1 (**64.49× faster**). With one worker each, v2 CTE was **11.78× faster**.
+- **[ClinVar](results/benchmarks/clinvar/20261215/tables/speedup.tsv) (1,718,906 alleles).** Both pipelines requested 72 workers. We used an external wrapper to parallelize v1. Relative to v1, v2 CTE was **10.36× faster** with caching disabled and **22.82× faster** with a populated cache. The latter comparison excludes the initial cache build.
 
 ## Known limitations and next steps
 
 - **SpliceVault.** The source lacks gene and transcript IDs. There are 27,199 reported duplicate records with conflicting values. AAVC reports conflicts and uses the first match for scoring. Next steps include resolving these conflicts and evaluating Pangolin 10k for splice prediction.
 - **Inheritance evidence (PM3).** AAVC carries forward qualifying *in trans* observations from 2024 when the same allele–gene pair remains pathogenic or likely pathogenic. Newer submissions still need systematic review for phase.
-- **Splice evidence.** The Pangolin thresholds need independent validation on larger datasets.
+- **Splice evidence.** The Pangolin thresholds need independent validation. For splice PS1, review the comparator’s eligibility, the predicted RNA effects and the evidence strength.

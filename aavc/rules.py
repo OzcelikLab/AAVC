@@ -270,18 +270,36 @@ class ACMG:
             code = prediction.resolve_mixed(code, splice)
         self._record_prediction(code)
 
+    def _splice_prediction_band(self) -> str:
+        """Exclude splice PP3 at donor +1/+2 and acceptor -1/-2 (Walker et al., Table 3)."""
+        v = self.variant
+        band = prediction.splice_band(v.pangolin, v.pangolin_bp4_max, v.pangolin_pp3_min)
+        if band != "high":
+            return band
+        if "splice_donor_variant" in v.all_conseqs or "splice_acceptor_variant" in v.all_conseqs:
+            return "canonical_high"
+        # Check broader splice labels against this transcript's intron boundaries.
+        for exon in v._exons:
+            start, end = exon["exon_start"], exon["exon_end"]
+            rank, count = exon["exon_rank"], exon["exon_count"]
+            if count == 1:
+                continue
+            if start is not None and rank != 1 and (start - v.pos) * v.strand in (1, 2):
+                return "canonical_high"
+            if end is not None and rank != count and (v.pos - end) * v.strand in (1, 2):
+                return "canonical_high"
+        return band
+
     def PP3_BP4(self, *, benign_splice=False):
         """Resolve predictions once before the independent PS1 and loss lookups."""
         v = self.variant
         self.mixed_splice_band = None
         mixed = v.is_splicing and any("missense" in term for term in v.all_conseqs)
         if mixed and v.pangolin_enabled:
-            self.mixed_splice_band = prediction.splice_band(
-                v.pangolin, v.pangolin_bp4_max, v.pangolin_pp3_min
-            )
+            self.mixed_splice_band = self._splice_prediction_band()
             self._apply_funcvep_cte_prediction()
         elif (v.is_splicing or benign_splice) and v.pangolin is not None:
-            band = prediction.splice_band(v.pangolin, v.pangolin_bp4_max, v.pangolin_pp3_min)
+            band = self._splice_prediction_band()
             self._record_prediction(prediction.SPLICE_CODES[band])
         else:
             self._apply_funcvep_cte_prediction()

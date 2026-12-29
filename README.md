@@ -2,7 +2,7 @@
 
 **Automated ACMG-based Variant Classifier** (AAVC) classifies human GRCh38 variants and reports the ACMG/AMP evidence behind each call. Give it a list of variant IDs or a VCF. AAVC runs Ensembl VEP locally, retrieves reference annotations and scores each eligible allele–gene pair separately.
 
-**[What’s new in 2.0.0](CHANGELOG.md)** · The [v1 branch](https://github.com/OzcelikLab/AAVC/tree/v1) and [v1.0.0 tag](https://github.com/OzcelikLab/AAVC/tree/v1.0.0) preserve the code accompanying the [original publication](https://doi.org/10.1016/j.gim.2026.102624).
+**[What’s new in v2](CHANGELOG.md)** · The [v1 branch](https://github.com/OzcelikLab/AAVC/tree/v1) and [v1.0.0 tag](https://github.com/OzcelikLab/AAVC/tree/v1.0.0) preserve the code accompanying the [original publication](https://doi.org/10.1016/j.gim.2026.102624).
 
 [Quick start](#quick-start) · [Inputs](#input-formats) · [Results](#reading-the-results) · [Scoring](#scoring) · [Performance](#cache-and-parallel-processing) · [Benchmarks](#benchmark-results) · [Reference data](DATABASE.md)
 
@@ -32,7 +32,7 @@ python -m pip install -r requirements.txt
 python -m aavc --version
 ```
 
-Check that the version is `2.0.0`. Run all commands from the project root. In a new terminal, reactivate the environment with `conda activate aavc`.
+Run commands from the project root. In a new terminal, reactivate the environment with `conda activate aavc`.
 
 ### Install Ensembl VEP
 
@@ -70,16 +70,16 @@ For a native installation, see the [Ensembl VEP guide](https://www.ensembl.org/i
 
 ### Install the GRCh38 reference
 
-All classification modes use the [GRCh38 reference](https://zenodo.org/records/25720721/files/AAVC-v2-GRCh38.zip?download=1) with ClinVar data from **15 December 2026**. Allow **about 18 GB** for the ZIP and extracted reference together, plus space for VEP, working files and results.
+All classification modes use the [GRCh38 reference](https://zenodo.org/records/25747758/files/AAVC-v2-GRCh38.zip?download=1) with ClinVar data from **15 December 2026**. Allow **about 18 GB** for the ZIP and extracted reference together, plus space for VEP, working files and results.
 
-Run this block once in a fresh checkout. It resumes interrupted downloads, checks the [published SHA-256](https://zenodo.org/records/25720721/files/SHA256SUMS.txt?download=1) before extraction and verifies the installed files. If you already have an active reference, see [Managing reference data](DATABASE.md) before installing another.
+Run this block once in a fresh checkout. It resumes interrupted downloads, checks the [published SHA-256](https://zenodo.org/records/25747758/files/SHA256SUMS.txt?download=1) before extraction and verifies the installed files. If you already have an active reference, see [Managing reference data](DATABASE.md) before installing another.
 
 ```bash
 (
   set -e
   mkdir -p downloads
   archive=downloads/AAVC-v2-GRCh38.zip
-  wget -c -O "$archive" 'https://zenodo.org/records/25720721/files/AAVC-v2-GRCh38.zip?download=1'
+  wget -c -O "$archive" 'https://zenodo.org/records/25747758/files/AAVC-v2-GRCh38.zip?download=1'
   echo "dfaa6b153c150a48076d4eb47b1eb521d4e747ad4d1381f7eebd5f53f09dca9c  $archive" | sha256sum -c -
   unzip -qn "$archive"
   python -m aavc verify
@@ -285,15 +285,17 @@ AAVC matches [masked Pangolin SNV predictions](https://doi.org/10.5281/zenodo.15
 |---|---|
 | 0 to 0.05 inclusive | `BP4_M` (−2 points) |
 | Above 0.05 and below 0.15 | Indeterminate |
-| 0.15 to 1 inclusive | `PP3_M` (+2 points) |
+| 0.15 to 1 inclusive | `PP3_M` (+2 points) if eligible |
 | Missing or unsupported | Unknown |
+
+**Canonical splice sites.** For single-nucleotide variants at donor +1/+2 or acceptor −1/−2 positions, AAVC reports the Pangolin score but excludes splice-based PP3. An independent missense prediction can still support PP3.
 
 A measured zero counts as low. A missing value supplies no splice prediction points. Use `--pangolin-bp4-max` and `--pangolin-pp3-min` to change the inclusive cutoffs.
 
 <details>
 <summary>How missense and splice evidence interact</summary>
 
-For a variant with both missense and splice consequences, AAVC evaluates the models separately and awards at most one prediction criterion.
+For a variant with both missense and splice consequences, AAVC evaluates the models separately and awards at most one prediction criterion. When the canonical splice-site rule excludes a high Pangolin score, use the intermediate column below.
 
 | FuncVEP evidence | Low Pangolin | Intermediate Pangolin | High Pangolin | Missing Pangolin |
 |---|---|---|---|---|
@@ -305,7 +307,7 @@ Strength is the absolute point weight. A mixed call with `BP4_S` and `BP4_M` rec
 
 - Missense variants without a splice consequence use FuncVEP. A high Pangolin score alone cannot trigger PP3 for a purely synonymous or intronic annotation without a splice consequence.
 - Eligible synonymous or intronic SNVs can receive `BP7_P` when BP4 applies and the position and evidence checks pass. Synonymous BP7 excludes the first base and the last three bases of each exon. Intronic SNVs need adjacent flanking exons and must be at least 7 bases past the donor exon and 21 bases before the acceptor exon. A matching SpliceVault record, PS1 or a selected loss candidate blocks BP7.
-- For noncanonical splice consequences without an annotated splice event, a high Pangolin score triggers a local PS1 comparison even when FuncVEP supplies the stronger PP3. Canonical and annotated splice events can trigger the search independently. AAVC can apply PS1 or PVS1 alongside the selected prediction criterion.
+- For noncanonical splice consequences without an annotated splice event, a high Pangolin score triggers a local PS1 comparison even when FuncVEP supplies the stronger PP3. Canonical and annotated splice events can trigger the search independently. Review the comparator variant and predicted RNA effect before relying on splice PS1.
 
 </details>
 
@@ -335,9 +337,9 @@ Use `--temp-dir runs/tmp` to set the temporary directory and a filename ending i
 
 ## Benchmark results
 
-AAVC v2 left fewer variants of uncertain significance (VUS) than v1 in both labeled benchmarks. For both v2 models, **over 99.6% of definitive calls agreed with the reference direction** on each dataset. Definitive calls include pathogenic or likely pathogenic (P/LP) and benign or likely benign (B/LB) classifications.
+Both v2 models made fewer uncertain calls than v1 on the labeled ClinGen and ClinVar benchmarks. Among allele–gene pairs scored by all three runs, **over 99.6% of definitive calls agreed with the reference direction** for each v2 model on each dataset. Definitive calls are pathogenic or likely pathogenic (P/LP) and benign or likely benign (B/LB).
 
-We compared the [v1 GitHub implementation](https://github.com/OzcelikLab/AAVC/tree/v1.0.0) using REVEL with v2 using FuncVEP-CTE and FuncVEP-CTI. The benchmarks retained the natural class distribution and disabled PP5, BP6 and PM2.
+We reran the [v1 GitHub implementation](https://github.com/OzcelikLab/AAVC/tree/v1.0.0) with REVEL and SpliceAI. AAVC v2 used FuncVEP-CTE or FuncVEP-CTI with Pangolin. All runs retained the natural class distribution and disabled PP5, BP6 and PM2.
 
 ### Concordance
 
@@ -345,18 +347,18 @@ Each comparison uses the allele–gene pairs scored by all three runs. **Strict 
 
 | Reference | Shared pairs | Concordance | AAVC v1 | v2 CTE | v2 CTI |
 |---|---:|---|---:|---:|---:|
-| [ClinGen](notebooks/05_benchmark_clingen.ipynb) | 5,344 | Strict | 75.51% | 86.86% | 88.04% |
-| ClinGen | 5,344 | Expanded | 94.27% | 95.17% | 95.57% |
-| [ClinVar](notebooks/06_benchmark_clinvar.ipynb) | 1,606,385 | Strict | 38.34% | 86.23% | 86.52% |
-| ClinVar | 1,606,385 | Expanded | 97.63% | 97.57% | 97.73% |
+| [ClinGen](notebooks/05_benchmark_clingen.ipynb) | 5,344 | Strict | 75.51% | 86.32% | 87.50% |
+| ClinGen | 5,344 | Expanded | 94.27% | 94.91% | 95.30% |
+| [ClinVar](notebooks/06_benchmark_clinvar.ipynb) | 1,606,385 | Strict | 38.34% | 85.91% | 86.20% |
+| ClinVar | 1,606,385 | Expanded | 97.63% | 97.13% | 97.29% |
 
-On ClinVar, expanded concordance was similar across versions. Most of the increase in strict concordance came from additional benign or likely benign classifications.
+On ClinVar, most of the gain in strict concordance came from additional B/LB calls that agreed with the reference. Expanded concordance was slightly lower for both v2 models.
 
 ### Resolution of v1 VUS calls
 
-AAVC v1 classified **987,458** allele–gene pairs as VUS for which ClinVar reported P/LP or B/LB. AAVC v2 assigned a P/LP or B/LB classification to **80.36%** of these pairs with CTE and **80.74%** with CTI. Of these new classifications, **99.82%** (CTE) and **99.84%** (CTI) agreed with ClinVar.
+Of the pairs labeled P/LP or B/LB by ClinVar, AAVC v1 classified **987,458** as variants of uncertain significance (VUS). AAVC v2 made definitive calls for **80.35%** of these pairs with CTE and **80.73%** with CTI. Of these new calls, **99.81%** (CTE) and **99.84%** (CTI) agreed with ClinVar.
 
-The diagram also includes a separate cohort of **2,263,835 shared pairs labeled VUS by ClinVar**. These pairs have no definitive reference direction and are excluded from the agreement percentages above.
+The diagram also includes **2,263,835 shared pairs labeled VUS by ClinVar**. In this separate cohort, [definitive call rates](results/benchmarks/clinvar/20261215/tables/vus/resolution.tsv) were 56.80% for v1, 60.22% for CTE and 53.98% for CTI. These pairs have no definitive reference direction and are excluded from the agreement percentages above.
 
 [![Classification flows from ClinVar through AAVC v1 to AAVC v2 with FuncVEP-CTE across 3,870,220 shared allele–gene pairs](results/benchmarks/clinvar/20261215/figures/clinvar_sankey_cte.png)](results/benchmarks/clinvar/20261215/figures/clinvar_sankey_cte.svg)
 
@@ -364,10 +366,10 @@ The diagram also includes a separate cohort of **2,263,835 shared pairs labeled 
 
 ### End-to-end runtime
 
-Each configuration ran once. Times include preparation, scoring and writing results.
+We timed each configuration once, including input preparation, classification and output.
 
-- **ClinGen (5,421 alleles).** With caching disabled, v2 CTE took 34 seconds with 72 workers, compared with 37 minutes 39 seconds for serial v1 (**67× faster**). With one worker each, v2 CTE was **12.16× faster**.
-- **ClinVar (1,718,906 alleles).** Both pipelines used 72 workers, with an external wrapper to parallelize v1. AAVC v2 CTE was **10.37× faster** with caching disabled and **23.37× faster** with a populated cache. The latter comparison excludes the initial cache build.
+- **[ClinGen](results/benchmarks/clingen/202410/tables/speedup.tsv) (5,421 alleles).** With caching disabled, v2 CTE took 35 seconds with 72 workers, compared with 37 minutes 39 seconds for serial v1 (**64.49× faster**). With one worker each, v2 CTE was **11.78× faster**.
+- **[ClinVar](results/benchmarks/clinvar/20261215/tables/speedup.tsv) (1,718,906 alleles).** Both pipelines requested 72 workers. We used an external wrapper to parallelize v1. Relative to v1, v2 CTE was **10.36× faster** with caching disabled and **22.82× faster** with a populated cache. The latter comparison excludes the initial cache build.
 
 ### Reproducing the benchmarks
 
@@ -377,20 +379,20 @@ Start with the [Conda environment](#create-the-conda-environment). These noteboo
 python -m pip install -r requirements-notebooks.txt
 ```
 
-Download the [benchmark inputs](https://zenodo.org/records/25720721/files/AAVC-v2-benchmark-inputs.zip?download=1) and [saved classifications](https://zenodo.org/records/25720721/files/AAVC-v2-benchmark-scores.zip?download=1) (about 240 MB combined). They extract into `data/processed/` and `runs/`. Use a fresh checkout to avoid mixing them with previous runs.
+Download the [benchmark inputs](https://zenodo.org/records/25747758/files/AAVC-v2-benchmark-inputs.zip?download=1) and [saved classifications](https://zenodo.org/records/25747758/files/AAVC-v2-benchmark-scores.zip?download=1) (about 240 MB combined). They extract into `data/processed/` and `runs/`. Use a fresh checkout. Existing files in `runs/` and `data/processed/` are skipped during extraction.
 
 ```bash
 (
   set -e
   mkdir -p downloads
   cd downloads
-  base=https://zenodo.org/records/25720721/files
+  base=https://zenodo.org/records/25747758/files
   inputs=AAVC-v2-benchmark-inputs.zip
   scores=AAVC-v2-benchmark-scores.zip
   wget -c -O "$inputs" "$base/$inputs?download=1"
   wget -c -O "$scores" "$base/$scores?download=1"
   echo "05905dc24c65dc64a25bfdafd9c1527a4afd3b5bada6e3637c1057ae3c17c6e5  $inputs" | sha256sum -c -
-  echo "f6b6ac2beee2848487e9720be260994cd6a026cc38bee51b896ec6127b7fa87e  $scores" | sha256sum -c -
+  echo "1d6bff7fdca2e1eb058af5295bfc0323312507715a8ad0582e4675feec9b5308  $scores" | sha256sum -c -
   unzip -qn "$inputs" -d ..
   unzip -qn "$scores" -d ..
 )
@@ -425,6 +427,6 @@ For all options, run `python -m aavc --help` or `python -m aavc run --help`. To 
 
 ## Citation and licensing
 
-Cite [İnan et al., *Genetics in Medicine*](https://doi.org/10.1016/j.gim.2026.102624) for the original method and the [AAVC v2.0.0 Zenodo record](https://doi.org/10.5281/zenodo.25720721) for the reference and benchmarks. Report the software version, reference ID, predictor and scoring options.
+Cite [İnan et al., *Genetics in Medicine*](https://doi.org/10.1016/j.gim.2026.102624) for the original method and the [AAVC v2 dataset on Zenodo](https://doi.org/10.5281/zenodo.25747758) for the reference and benchmarks. Report the software version, reference ID, predictor and scoring options.
 
 See the [software licence](LICENCE) and [data sources and terms](DATABASE.md#data-sources-and-terms).

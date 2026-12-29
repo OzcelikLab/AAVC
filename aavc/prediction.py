@@ -46,7 +46,13 @@ def splice_band(value: float | None, low: float, high: float) -> str:
     return "intermediate"
 
 
-SPLICE_CODES = {"low": "BP4_M", "high": "PP3_M", "intermediate": None, "missing": None}
+SPLICE_CODES = {
+    "low": "BP4_M",
+    "high": "PP3_M",
+    "canonical_high": None,
+    "intermediate": None,
+    "missing": None,
+}
 
 
 def resolve_mixed(protein: str | None, splice: str | None) -> str | None:
