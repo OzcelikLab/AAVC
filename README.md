@@ -4,7 +4,7 @@
 
 **[What’s new in v2](CHANGELOG.md)** · The [v1 branch](https://github.com/OzcelikLab/AAVC/tree/v1) and [v1.0.0 tag](https://github.com/OzcelikLab/AAVC/tree/v1.0.0) preserve the code accompanying the [original publication](https://doi.org/10.1016/j.gim.2026.102624).
 
-[Quick start](#quick-start) · [Inputs](#input-formats) · [Results](#reading-the-results) · [Scoring](#scoring) · [Performance](#cache-and-parallel-processing) · [Benchmarks](#benchmark-results) · [Reference data](DATABASE.md)
+[Quick start](#quick-start) · [Inputs](#input-formats) · [Results](#reading-the-results) · [Scoring](#scoring) · [Performance](#cache-and-parallel-processing) · [Benchmarks](#benchmark-results) · [Reference data](DATABASE.md) · [Citation](#citation) · [License](#license)
 
 ## Quick start
 
@@ -425,8 +425,22 @@ The notebooks write tables and figures under [results/benchmarks](results/benchm
 
 For all options, run `python -m aavc --help` or `python -m aavc run --help`. To refresh ClinVar, follow the [ClinVar update guide](CLINVAR_UPDATE.md).
 
-## Citation and licensing
+## Citation
 
-Cite [İnan et al., *Genetics in Medicine*](https://doi.org/10.1016/j.gim.2026.102624) for the original method and the [AAVC v2 dataset on Zenodo](https://doi.org/10.5281/zenodo.25747758) for the reference and benchmarks. Report the software version, reference ID, predictor and scoring options.
+If you use AAVC v2 in your research, please cite the following publications:
 
-See the [software licence](LICENCE) and [data sources and terms](DATABASE.md#data-sources-and-terms).
+- **AAVC** — İnan et al. (2026). [AAVC: An automated framework for high-accuracy ACMG-based variant classification](https://doi.org/10.1016/j.gim.2026.102624). *Genetics in Medicine*.
+- **FuncVEP** — Kayaalp et al. (2026). [Prediction of human missense variant effects from functional evidence](https://doi.org/10.1038/s41588-026-02727-3). *Nature Genetics*.
+- **Pangolin** — Zeng and Li (2022). [Predicting RNA splicing from DNA sequence using Pangolin](https://doi.org/10.1186/s13059-022-02664-4). *Genome Biology*.
+
+If you use the reference data or benchmark datasets, please also cite the [AAVC v2 dataset on Zenodo](https://doi.org/10.5281/zenodo.25747758).
+
+For reproducibility, report the AAVC version, reference ID, FuncVEP model and scoring options used.
+
+## License
+
+AAVC is distributed under the [PolyForm Strict License 1.0.0](LICENCE).
+
+**Commercial use requires separate permission.** Redistribution, modification and the creation of derivative works are also restricted.
+
+Reference datasets and third-party resources are subject to their respective licensing terms. See [Data sources and terms](DATABASE.md#data-sources-and-terms) for details.
